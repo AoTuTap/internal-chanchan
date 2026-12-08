@@ -1,0 +1,13 @@
+target/
+*.mv.db
+*.trace.db
+.env
+.idea/
+*.iml
+
+# Local Git metadata and unpublished design drafts
+.chan-chan-git/
+.env.*
+!.env.example
+docs/ui-demo/*
+!docs/ui-demo/tong-quan-tim-cham.png
