@@ -1,0 +1,11 @@
+**
+!pom.xml
+!services/
+!services/**
+**/target/
+**/data/
+**/*.mv.db
+**/*.trace.db
+**/.env
+**/.env.*
+**/*.log

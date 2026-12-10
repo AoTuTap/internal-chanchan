@@ -13,6 +13,7 @@
 | Tích hợp | Facebook dùng Graph API. Quyền Like cần xác minh trên Page thật. Tạo ảnh có thể dùng ComfyUI local nếu phần cứng phù hợp hoặc API khi được cấu hình. | [Công nghệ và vận hành local](README.md#công-nghệ-và-vận-hành-local) |
 | UI Tổng quan | Đã triển khai và chạy local bằng Next.js và Ant Design. Bố cục thu gọn, sidebar liên kết cả sáu màn hình. Bộ lọc tháng, tạo đơn nháp và chuyển trang đã kiểm tra bằng dữ liệu mẫu. | [Cách chạy web](README.md#chạy-giao-diện-web) |
 | Cấu trúc frontend | Route trong app, code nghiệp vụ trong features, thành phần dùng chung trong components và lib dưới web/src. | [Cấu trúc frontend](README.md#cấu-trúc-frontend) |
+| Docker local | Web, Organization và Catalog đã build và chạy bằng Compose trên các cổng local 3000, 8081 và 8082. Hai API phản hồi với ID không tồn tại và mỗi service tạo tệp H2 trong volume riêng. | [Cách chạy Docker](README.md#chạy-bằng-docker-compose) |
 
 ## Quyết định đang áp dụng
 
@@ -40,3 +41,5 @@
 - **2026-12-08** — Tổ chức lại frontend dưới web/src, tách route, phần dùng chung và code theo tính năng. [Cấu trúc frontend](README.md#cấu-trúc-frontend)
 - **2026-12-08** — Chuẩn hóa route frontend sang tiếng Anh, giữ chuyển hướng cho URL cũ và tách định danh biểu đồ khỏi nhãn hiển thị. [Quy tắc ngôn ngữ](AGENTS.md#ngôn-ngữ-trong-code)
 - **2026-12-08** — Xác định kho GitHub AoTuTap/internal-chanchan đang ở chế độ Public. Bản nháp thiết kế chưa duyệt được giữ local.
+- **2026-12-09** — Thêm Docker Compose và Dockerfile đa giai đoạn cho frontend và hai service Spring Boot. [Cách chạy Docker](README.md#chạy-bằng-docker-compose)
+- **2026-12-10** — Xác minh Docker Compose chạy đủ ba container, UI trả HTTP 200 và hai API trả HTTP 404 cho ID không tồn tại với tệp H2 trong từng volume. [Cách chạy Docker](README.md#chạy-bằng-docker-compose)

@@ -15,6 +15,26 @@ Hai ứng dụng dùng Java 21, Spring Boot 3.5.16, Spring MVC, Spring JDBC và 
 
 [AGENTS.md](AGENTS.md) quy định quyền sở hữu dữ liệu, chiều phụ thuộc, cách thay đổi hợp đồng và quy trình kiểm tra. Maven build hai ứng dụng, còn test kiểm tra hợp đồng HTTP và hành vi lưu dữ liệu của từng service.
 
+## Chạy bằng Docker Compose
+
+Khởi động Docker Desktop ở chế độ Linux containers. Từ thư mục gốc:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+| Service | Địa chỉ local |
+| --- | --- |
+| Giao diện | [http://127.0.0.1:3000](http://127.0.0.1:3000) |
+| Organization | `http://127.0.0.1:8081/api/v1/departments` |
+| Catalog | `http://127.0.0.1:8082/api/v1/products` |
+
+Nếu bản Next.js chạy trực tiếp đang chiếm cổng 3000, đặt `$env:WEB_HOST_PORT = '3001'` trước khi chạy Compose và mở cổng 3001. Có thể đổi cổng host API bằng `ORGANIZATION_HOST_PORT` và `CATALOG_HOST_PORT`.
+
+Hai service Java dùng H2 riêng trong volume Docker. Dữ liệu tạo trong container được giữ sau `docker compose down` và độc lập với tệp H2 của bản chạy trực tiếp. Giao diện hiện dùng dữ liệu mẫu. Xem log bằng `docker compose logs -f` và dừng bằng `docker compose down`. [Tài liệu Docker Compose](https://docs.docker.com/reference/cli/docker/compose/)
+
+
 ## Chạy giao diện web
 
 Giao diện Next.js nằm trong `web/`. Dùng Node.js 24 và chạy từ thư mục gốc:
